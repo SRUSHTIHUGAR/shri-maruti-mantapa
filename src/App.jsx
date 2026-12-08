@@ -99,25 +99,25 @@ function App() {
   const handleBooking = async (e) => {
     e.preventDefault();
     const form = e.target;
-
     const bookingData = {
-      name: form[0].value,
-      phone: form[1].value,
-      eventType: form[2].value,
-      eventDate: form[3].value,
-      location: form[4].value,
-      guests: form[5].value,
-      requirements: form[6].value,
+      name: form.querySelector('input[placeholder="Customer Name"]').value,
+      phone: form.querySelector('input[placeholder="Mobile Number"]').value,
+      eventType: form.querySelector('select').value,
+      eventDate: form.querySelector('input[type="date"]').value,
+      location: form.querySelector('input[placeholder="Event Location"]').value,
+      guests: form.querySelector('input[placeholder="Number of Guests"]').value,
+      requirements: form.querySelector('textarea').value,
     };
-
+    console.log(bookingData);
     try {
       const res = await fetch("https://shri-maruti-backend-2.onrender.com/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(bookingData),
       });
-
       if (res.ok) {
+        const msg = `New Booking!%0AName: ${bookingData.name}%0APhone: ${bookingData.phone}%0AEvent: ${bookingData.eventType}%0ADate: ${bookingData.eventDate}%0ALocation: ${bookingData.location}%0AGuests: ${bookingData.guests}`;
+        window.open(`https://wa.me/919880495939?text=${msg}`, "_blank");
         alert("Booking Successful! We will contact you soon!");
         form.reset();
       } else {
@@ -146,7 +146,6 @@ function App() {
           <a href="#contact">Contact</a>
         </div>
       </nav>
-
       <section id="home" className="hero">
         <div className="hero-content">
           <h1>Welcome to Shri Maruti Mantapa</h1>
@@ -155,24 +154,13 @@ function App() {
           <a href="#booking" className="book-btn">Book Your Event</a>
         </div>
       </section>
-
       <section id="about" className="section about">
         <h2>About Us</h2>
-        <p>
-          Shri Maruti Mantapa is an event management service in
-          Ingaleshwar. We provide wedding decoration, flower garlands,
-          pandal decoration, sound systems, birthday parties,
-          engagement, naming ceremony, baby shower, Haldi and Mehendi
-          arrangements. Our aim is to make every celebration
-          beautiful and memorable.
-        </p>
+        <p>Shri Maruti Mantapa is an event management service in Ingaleshwar. We provide wedding decoration, flower garlands, pandal decoration, sound systems, birthday parties, engagement, naming ceremony, baby shower, Haldi and Mehendi arrangements. Our aim is to make every celebration beautiful and memorable.</p>
       </section>
-
       <section id="services" className="section services">
         <h2>Our Services</h2>
-        <p className="section-subtitle">
-          We provide all types of event management services.
-        </p>
+        <p className="section-subtitle">We provide all types of event management services.</p>
         <div className="service-container">
           {services.map((service, index) => (
             <div className="service-card" key={index}>
@@ -186,7 +174,6 @@ function App() {
           ))}
         </div>
       </section>
-
       <section id="gallery" className="gallery-section">
         <h2>Our Event Gallery</h2>
         <p className="section-subtitle">Beautiful memories of our celebrations.</p>
@@ -199,7 +186,6 @@ function App() {
           ))}
         </div>
       </section>
-
       <section id="register" className="form-section">
         <h2>Customer Registration</h2>
         <p>Register with us to plan your special event.</p>
@@ -211,7 +197,6 @@ function App() {
           <button type="submit">Register Now</button>
         </form>
       </section>
-
       <section id="booking" className="form-section booking-section">
         <h2>Book Your Event</h2>
         <p>Tell us about your upcoming celebration.</p>
@@ -232,7 +217,6 @@ function App() {
           <button type="submit">Submit Booking</button>
         </form>
       </section>
-
       <section id="contact" className="contact">
         <h2>Contact Us</h2>
         <p><strong>Business:</strong> Shri Maruti Mantapa</p>
@@ -240,7 +224,6 @@ function App() {
         <p><strong>Proprietor:</strong> Shrishail Hugar</p>
         <p><strong>Phone:</strong> 9880495939</p>
       </section>
-
       <footer className="footer">
         <h2>SHRI MARUTI MANTAPA</h2>
         <h3>INGALESHWAR</h3>
