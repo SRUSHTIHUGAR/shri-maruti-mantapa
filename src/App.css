@@ -1,0 +1,423 @@
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #fffaf4;
+  color: #333;
+}
+
+.website {
+  width: 100%;
+}
+
+/* NAVBAR */
+
+.navbar {
+  background: #650909;
+  color: white;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.top-logo h2 {
+  font-size: 23px;
+  color: #ffd700;
+}
+
+.top-logo h3 {
+  font-size: 17px;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.top-logo p {
+  font-size: 12px;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.nav-links a:hover {
+  color: #ffd700;
+}
+
+/* HOME */
+
+.hero {
+  min-height: 520px;
+  background:
+    linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1500")
+    center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+  padding: 50px 20px;
+}
+
+.hero-content h1 {
+  color: #ffd700;
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.hero-content h2 {
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.book-btn {
+  display: inline-block;
+  background: #ffd700;
+  color: #650909;
+  padding: 14px 30px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.book-btn:hover {
+  background: white;
+}
+
+/* COMMON SECTIONS */
+
+.section {
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.section h2,
+.gallery-section h2,
+.form-section h2,
+.contact h2 {
+  color: #800000;
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.section-subtitle {
+  color: #666;
+  margin: 10px 0 30px;
+}
+
+/* ABOUT */
+
+.about {
+  background: #fff0dc;
+}
+
+.about p {
+  max-width: 900px;
+  margin: 20px auto 0;
+  line-height: 1.9;
+  font-size: 17px;
+}
+
+/* SERVICES */
+
+.services {
+  background: #fffaf4;
+}
+
+.service-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.service-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+  transition: transform 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-7px);
+}
+
+.service-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.service-info {
+  padding: 18px;
+}
+
+.service-info h3 {
+  color: #800000;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.service-info p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+.service-btn {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 10px 22px;
+  background: #800000;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.service-btn:hover {
+  background: #b8860b;
+}
+
+/* GALLERY */
+
+.gallery-section {
+  padding: 65px 7%;
+  background: #fff0dc;
+  text-align: center;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  margin-top: 35px;
+}
+
+.gallery-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.13);
+  transition: transform 0.3s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+}
+
+.gallery-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-card h3 {
+  padding: 15px 8px;
+  color: #800000;
+  font-size: 17px;
+}
+
+/* REGISTRATION AND BOOKING */
+
+.form-section {
+  padding: 65px 20px;
+  text-align: center;
+  background: #fffaf4;
+}
+
+.form-section > p {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+.form-section form {
+  max-width: 550px;
+  margin: 25px auto 0;
+  padding: 30px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.form-section input,
+.form-section select,
+.form-section textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+}
+
+.form-section input:focus,
+.form-section select:focus,
+.form-section textarea:focus {
+  outline: none;
+  border-color: #800000;
+}
+
+.form-section label {
+  text-align: left;
+  color: #555;
+  font-weight: bold;
+  margin-bottom: -10px;
+}
+
+.form-section button {
+  padding: 14px;
+  border: none;
+  border-radius: 6px;
+  background: #800000;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-section button:hover {
+  background: #b8860b;
+}
+
+.booking-section {
+  background: #fff0dc;
+}
+
+/* CONTACT */
+
+.contact {
+  padding: 55px 20px;
+  text-align: center;
+  background: white;
+}
+
+.contact p {
+  margin: 12px;
+  font-size: 16px;
+}
+
+/* FOOTER */
+
+.footer {
+  background: #650909;
+  color: white;
+  text-align: center;
+  padding: 35px 15px;
+}
+
+.footer h2 {
+  color: #ffd700;
+  margin-bottom: 8px;
+}
+
+.footer h3 {
+  margin-bottom: 10px;
+}
+
+.footer-quote {
+  color: #ffd700;
+  margin: 25px 0 !important;
+  font-style: italic;
+}
+
+.footer p {
+  margin: 10px;
+}
+
+.copyright {
+  border-top: 1px solid #a66;
+  padding-top: 18px;
+  margin-top: 20px !important;
+  font-size: 13px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .service-container,
+  .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .navbar {
+    justify-content: center;
+  }
+
+  .nav-links {
+    justify-content: center;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 550px) {
+  .service-container,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content h1 {
+    font-size: 29px;
+  }
+
+  .hero-content h2 {
+    font-size: 21px;
+  }
+
+  .hero {
+    min-height: 400px;
+  }
+
+  .nav-links {
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .nav-links a {
+    font-size: 13px;
+  }
+
+  .section,
+  .gallery-section {
+    padding: 45px 5%;
+  }
+
+  .form-section form {
+    padding: 20px;
+  }
+}
