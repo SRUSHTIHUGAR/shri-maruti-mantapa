@@ -102,16 +102,17 @@ function App() {
     const form = e.target;
 
     const bookingData = {
-      name: form[0].value,
+      customerName: form[0].value,
       phone: form[1].value,
       eventType: form[2].value,
       eventDate: form[3].value,
       location: form[4].value,
       guests: form[5].value,
+      requirements: form[6].value,
     };
 
     try {
-      const res = await fetch("http://localhost:5000/api/bookings", {
+      const res = await fetch("https://shri-maruti-backend-2.onrender.com/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(bookingData),
@@ -124,23 +125,18 @@ function App() {
         alert("Booking Failed! Try again");
       }
     } catch (err) {
-      alert("Backend not running! Check terminal");
+      alert("Server starting... Please try after 30 sec");
     }
   };
 
-
-
   return (
     <div className="website">
-
-      {/* NAVBAR */}
       <nav className="navbar">
         <div className="top-logo">
           <h2>SHRI MARUTI MANTAPA</h2>
           <h3>INGALESHWAR</h3>
           <p>Proprietor: Shrishail Hugar</p>
         </div>
-
         <div className="nav-links">
           <a href="#home">Home</a>
           <a href="#about">About</a>
@@ -152,7 +148,6 @@ function App() {
         </div>
       </nav>
 
-      {/* HOME */}
       <section id="home" className="hero">
         <div className="hero-content">
           <h1>Welcome to Shri Maruti Mantapa</h1>
@@ -162,7 +157,6 @@ function App() {
         </div>
       </section>
 
-      {/* ABOUT */}
       <section id="about" className="section about">
         <h2>About Us</h2>
         <p>
@@ -175,122 +169,71 @@ function App() {
         </p>
       </section>
 
-      {/* SERVICES */}
       <section id="services" className="section services">
         <h2>Our Services</h2>
         <p className="section-subtitle">
           We provide all types of event management services.
         </p>
-
         <div className="service-container">
           {services.map((service, index) => (
             <div className="service-card" key={index}>
-              <img
-                src={service.image}
-                alt={service.name}
-                loading="lazy"
-              />
-
+              <img src={service.image} alt={service.name} loading="lazy" />
               <div className="service-info">
                 <h3>{service.name}</h3>
                 <p>{service.description}</p>
-                <a href="#booking" className="service-btn">
-                  Book Now
-                </a>
+                <a href="#booking" className="service-btn">Book Now</a>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* GALLERY */}
       <section id="gallery" className="gallery-section">
         <h2>Our Event Gallery</h2>
-        <p className="section-subtitle">
-          Beautiful memories of our celebrations.
-        </p>
-
+        <p className="section-subtitle">Beautiful memories of our celebrations.</p>
         <div className="gallery">
           {galleryImages.map((item, index) => (
             <div className="gallery-card" key={index}>
-              <img
-                src={item.image}
-                alt={item.name}
-                loading="lazy"
-              />
+              <img src={item.image} alt={item.name} loading="lazy" />
               <h3>{item.name}</h3>
             </div>
           ))}
         </div>
       </section>
 
-      {/* REGISTRATION */}
       <section id="register" className="form-section">
         <h2>Customer Registration</h2>
         <p>Register with us to plan your special event.</p>
-
         <form onSubmit={handleRegister}>
           <input type="text" placeholder="Enter Your Full Name" required />
-          <input
-            type="tel"
-            placeholder="Enter Mobile Number"
-            pattern="[0-9]{10}"
-            title="Enter a valid 10-digit mobile number"
-            required
-          />
+          <input type="tel" placeholder="Enter Mobile Number" pattern="[0-9]{10}" title="Enter a valid 10-digit mobile number" required />
           <input type="email" placeholder="Enter Email Address" required />
           <input type="text" placeholder="Enter Your Address" required />
           <button type="submit">Register Now</button>
         </form>
       </section>
 
-      {/* BOOK EVENT */}
       <section id="booking" className="form-section booking-section">
         <h2>Book Your Event</h2>
         <p>Tell us about your upcoming celebration.</p>
-
         <form onSubmit={handleBooking}>
           <input type="text" placeholder="Customer Name" required />
-
-          <input
-            type="tel"
-            placeholder="Mobile Number"
-            pattern="[0-9]{10}"
-            title="Enter a valid 10-digit mobile number"
-            required
-          />
-
+          <input type="tel" placeholder="Mobile Number" pattern="[0-9]{10}" title="Enter a valid 10-digit mobile number" required />
           <select required defaultValue="">
             <option value="" disabled>Select Event Type</option>
             {services.map((service, index) => (
-              <option key={index} value={service.name}>
-                {service.name}
-              </option>
+              <option key={index} value={service.name}>{service.name}</option>
             ))}
           </select>
-
           <label>Event Date</label>
           <input type="date" required />
-
           <input type="text" placeholder="Event Location" required />
-
-          <input
-            type="number"
-            placeholder="Number of Guests"
-            min="1"
-            required
-          />
-
-          <textarea
-            placeholder="Additional Requirements"
-            rows="4"
-          ></textarea>
-
+          <input type="number" placeholder="Number of Guests" min="1" required />
+          <textarea placeholder="Additional Requirements" rows="4"></textarea>
           <button type="submit">Submit Booking</button>
         </form>
       </section>
 
-      {/* CONTACT */}
       <section id="contact" className="contact">
         <h2>Contact Us</h2>
         <p><strong>Business:</strong> Shri Maruti Mantapa</p>
@@ -299,23 +242,14 @@ function App() {
         <p><strong>Phone:</strong> 9880495939</p>
       </section>
 
-      {/* FOOTER */}
       <footer className="footer">
         <h2>SHRI MARUTI MANTAPA</h2>
         <h3>INGALESHWAR</h3>
         <p>Proprietor: Shrishail Hugar</p>
-
-        <h3 className="footer-quote">
-          "Your Happiness is Our Celebration!"
-        </h3>
-
+        <h3 className="footer-quote">"Your Happiness is Our Celebration!"</h3>
         <p>Made with ❤️ and Love</p>
-
-        <p className="copyright">
-          © 2026 Shri Maruti Mantapa. All Rights Reserved.
-        </p>
+        <p className="copyright">© 2026 Shri Maruti Mantapa. All Rights Reserved.</p>
       </footer>
-
     </div>
   );
 }
