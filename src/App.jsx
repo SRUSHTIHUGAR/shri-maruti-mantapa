@@ -1,7 +1,10 @@
-import React from "react";
+
+    import React, { useState } from "react";
 import "./App.css";
 
 function App() {
+  const [selectedEvents, setSelectedEvents] = useState([]);
+
   const services = [
     {
       name: "Flower Decoration",
@@ -96,19 +99,30 @@ function App() {
     e.target.reset();
   };
 
+  const handleEventChange = (eventName) => {
+    if (selectedEvents.includes(eventName)) {
+      setSelectedEvents(selectedEvents.filter(e => e !== eventName));
+    } else {
+      setSelectedEvents([...selectedEvents, eventName]);
+    }
+  };
+
   const handleBooking = async (e) => {
     e.preventDefault();
     const form = e.target;
+    if (selectedEvents.length === 0) {
+      alert("Please select at least one Event!");
+      return;
+    }
     const bookingData = {
       name: form.querySelector('input[placeholder="Customer Name"]').value,
       phone: form.querySelector('input[placeholder="Mobile Number"]').value,
-      eventType: form.querySelector('select').value,
+      eventType: selectedEvents.join(", "),
       eventDate: form.querySelector('input[type="date"]').value,
       location: form.querySelector('input[placeholder="Event Location"]').value,
-      guests: form.querySelector('input[placeholder="Number of Guests"]').value,
+      timing: form.querySelector('select').value,
       requirements: form.querySelector('textarea').value,
     };
-    console.log(bookingData);
     try {
       const res = await fetch("https://shri-maruti-backend-2.onrender.com/api/bookings", {
         method: "POST",
@@ -116,10 +130,11 @@ function App() {
         body: JSON.stringify(bookingData),
       });
       if (res.ok) {
-        const msg = `New Booking!%0AName: ${bookingData.name}%0APhone: ${bookingData.phone}%0AEvent: ${bookingData.eventType}%0ADate: ${bookingData.eventDate}%0ALocation: ${bookingData.location}%0AGuests: ${bookingData.guests}`;
+        const msg = `New Booking!%0AName: ${bookingData.name}%0APhone: ${bookingData.phone}%0AEvent: ${bookingData.eventType}%0ADate: ${bookingData.eventDate}%0ALocation: ${bookingData.location}%0ATiming: ${bookingData.timing}`;
         window.open(`https://wa.me/919880495939?text=${msg}`, "_blank");
         alert("Booking Successful! We will contact you soon!");
         form.reset();
+        setSelectedEvents([]);
       } else {
         alert("Booking Failed! Try again");
       }
@@ -203,16 +218,25 @@ function App() {
         <form onSubmit={handleBooking}>
           <input type="text" placeholder="Customer Name" required />
           <input type="tel" placeholder="Mobile Number" pattern="[0-9]{10}" title="Enter a valid 10-digit mobile number" required />
-          <select required defaultValue="">
-            <option value="" disabled>Select Event Type</option>
+          <div style={{textAlign:'left', background:'#fff', padding:'15px', borderRadius:'10px', width:'100%'}}>
+            <p><strong>Select Event Type (Multiple):</strong></p>
             {services.map((service, index) => (
-              <option key={index} value={service.name}>{service.name}</option>
+              <label key={index} style={{display:'block', margin:'10px 0', fontSize:'16px'}}>
+                <input type="checkbox" checked={selectedEvents.includes(service.name)} onChange={() => handleEventChange(service.name)} style={{width:'20px', height:'20px', marginRight:'10px'}} />
+                {service.name}
+              </label>
             ))}
-          </select>
+          </div>
           <label>Event Date</label>
           <input type="date" required />
           <input type="text" placeholder="Event Location" required />
-          <input type="number" placeholder="Number of Guests" min="1" required />
+          <select required defaultValue="">
+            <option value="" disabled>Select Timing</option>
+            <option value="Morning">Morning</option>
+            <option value="Afternoon">Afternoon</option>
+            <option value="Evening">Evening</option>
+            <option value="Night">Night</option>
+          </select>
           <textarea placeholder="Additional Requirements" rows="4"></textarea>
           <button type="submit">Submit Booking</button>
         </form>
