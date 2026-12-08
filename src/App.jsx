@@ -102,7 +102,7 @@ function App() {
     const form = e.target;
 
     const bookingData = {
-      customerName: form[0].value,
+      name: form[0].value,
       phone: form[1].value,
       eventType: form[2].value,
       eventDate: form[3].value,
